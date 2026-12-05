@@ -1161,3 +1161,33 @@ behavior, attention, or performance.
 ## 🚀 StudyGuard AI
 
 **AI-powered study monitoring for smarter and more focused learning.**
+
+## New features (final phase)
+
+| Feature | What it does |
+|---|---|
+| Live alert popups | An alert pops up on screen with a beep the moment it is raised |
+| Voice alerts | A short spoken message, e.g. "Please sit up straight." (not played when the student is on another tab) |
+| Tab-switch detection | When the student leaves the study tab and comes back, a `TAB_SWITCH` alert is saved with the seconds spent away |
+| Session report | After End Session, a report page opens with focus stats, gaze, alerts and a **Download PDF** button. Reports can also be opened from **Session History → View report** |
+
+### How the new features work
+
+- `AlertToaster.jsx` checks `/api/alerts` every second and shows new alerts as popups with a beep and voice.
+- `TabWatcher.jsx` uses the browser Page Visibility API and calls `POST /api/alerts/tab-switch`.
+- `Report.jsx` is shown at `/report/:sessionId`; **Download PDF** uses the browser print dialog with print-friendly styles.
+
+### Known limitations
+
+- Tab-switch detection knows that the student left the tab, not which site was opened.
+- Posture is estimated from head position, not the full body.
+- Voice and popup alerts are not shown while the student is on another tab.
+
+### Optional alert settings
+
+Alert timing can be tuned in `backend/.env` (this file is not pushed to GitHub), for example:
+
+SG_ALERT_AWAY_SECONDS=2
+SG_ALERT_GAZE_OFF_SECONDS=3
+SG_ALERT_PHONE_SECONDS=1
+SG_ALERT_COOLDOWN_SECONDS=15
