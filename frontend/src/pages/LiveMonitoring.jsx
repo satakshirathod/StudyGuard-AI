@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   getVideoStatus,
   gazeCalibrate,
@@ -66,6 +67,7 @@ function phoneBadge(state) {
 }
 
 export default function LiveMonitoring() {
+  const navigate = useNavigate();
   const [status, setStatus] = useState(null);
   const [error, setError] = useState(null);
   const [calError, setCalError] = useState(null);
@@ -283,10 +285,15 @@ export default function LiveMonitoring() {
     setSessionError(null);
     setSessionLoading(true);
 
-    try {
-      await endSession(activeSession.id);
+        try {
+      const endedId = activeSession.id;
+
+      await endSession(endedId);
 
       setActiveSession(null);
+
+      // Show the finished session's report right away.
+      navigate(`/report/${endedId}`);
     } catch (err) {
       setSessionError(
         err.message || 'Could not end study session'

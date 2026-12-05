@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { getHealth } from '../api/client.js';
+import AlertToaster from './AlertToaster.jsx';
+import TabWatcher from './TabWatcher.jsx';
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: '▦' },
@@ -46,6 +48,8 @@ export default function Layout({ children }) {
 
   return (
     <div className="app">
+      <TabWatcher />
+       <AlertToaster />
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-logo">SG</div>

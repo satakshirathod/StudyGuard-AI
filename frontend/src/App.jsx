@@ -6,6 +6,7 @@ import Analytics from './pages/Analytics.jsx';
 import SessionHistory from './pages/SessionHistory.jsx';
 import Alerts from './pages/Alerts.jsx';
 import Students from './pages/Students.jsx';
+import Report from './pages/Report.jsx';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="/history" element={<SessionHistory />} />
         <Route path="/alerts" element={<Alerts />} />
         <Route path="/students" element={<Students />} />
+        <Route path="/report/:sessionId" element={<Report />} />
       </Routes>
     </Layout>
   );

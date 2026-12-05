@@ -129,3 +129,13 @@ export function getAlerts({ sessionId, limit = 50 } = {}) {
   if (sessionId != null) q.set('session_id', String(sessionId));
   return getJSON(`/api/alerts?${q}`);
 }
+
+// Tell the backend the student left the study tab
+export function reportTabSwitch(secondsAway) {
+  return postJSON('/api/alerts/tab-switch', { seconds_away: secondsAway });
+}
+
+// Report: full numbers for one finished session
+export function fetchSessionStats(sessionId) {
+  return getJSON(`/api/analytics/sessions/${sessionId}`);
+}

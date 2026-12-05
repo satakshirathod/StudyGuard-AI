@@ -1,0 +1,174 @@
+/* ── Session report ──────────────────────────────────────────────── */
+.rp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.rp-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+.rp-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.rp-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+.rp-stat {
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.rp-stat-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+.rp-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.rp-stat-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+.rp-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.rp-bar-row {
+  margin-bottom: 12px;
+}
+.rp-bar-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.rp-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+.rp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+.rp-sub-title {
+  margin-top: 18px;
+}
+.rp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.rp-table th,
+.rp-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.rp-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+.rp-note {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 800px) {
+  .rp-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Printing / "Download PDF" ───────────────────────────────────── */
+.rp-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  /* light colours so the PDF is easy to read and cheap to print */
+  html:root {
+    --bg: #ffffff;
+    --bg-soft: #eef0f6;
+    --card: #ffffff;
+    --card-2: #eef0f6;
+    --border: #d5d9e6;
+    --border-soft: #dfe2ec;
+    --text: #14182b;
+    --muted: #5b6482;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    background: #fff !important;
+  }
+
+  /* hide everything that is not part of the report */
+  .sidebar,
+  .topbar,
+  .toast-stack,
+  .rp-actions .btn {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+  }
+  .main {
+    margin-left: 0 !important;
+  }
+  .content {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .card,
+  .rp-stat {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  /* keep the two chart cards side by side on paper */
+  .rp-two {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .rp-table tr {
+    break-inside: avoid;
+  }
+  .rp-print-only {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: right;
+  }
+}

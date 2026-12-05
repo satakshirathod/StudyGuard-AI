@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom'; // NEW
 import { getActiveStudent, getSessions } from '../api/client.js';
 import SessionDetail from '../components/SessionDetail.jsx';
 import { formatDateTime, formatDuration, formatScore, scoreBadge } from '../utils/format.js';
@@ -65,6 +66,7 @@ export default function SessionHistory() {
                   <th>Distracted</th>
                   <th>Alerts</th>
                   <th>Status</th>
+                  <th>Report</th> {/* NEW */}
                 </tr>
               </thead>
               <tbody>
@@ -83,6 +85,21 @@ export default function SessionHistory() {
                     <td>{s.alert_count}</td>
                     <td>
                       <span className={`badge ${s.status === 'active' ? 'badge-ok' : 'badge-unknown'}`}>{s.status}</span>
+                    </td>
+                    {/* NEW: View report button */}
+                    <td>
+                      {s.status === 'ended' ? (
+                        <Link
+                          to={`/report/${s.id}`}
+                          className="btn btn-ghost"
+                          style={{ padding: '4px 12px' }}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          View report
+                        </Link>
+                      ) : (
+                        '—'
+                      )}
                     </td>
                   </tr>
                 ))}
